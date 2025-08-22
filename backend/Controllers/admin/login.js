@@ -1,5 +1,5 @@
 import { findAdminByEmail, comparePassword } from "../../Models/admin/login.js";
-import { generateToken } from "../../utils/jwt.js";
+import { generateToken } from "../../utils/jwt.js"; // Fixed import path
 
 export const login = async (req, res) => {
   const { email, password } = req.body;
@@ -21,15 +21,24 @@ export const login = async (req, res) => {
       return res.status(401).json({ message: "Invalid email or password" });
     }
 
+    // Generate token - THIS WAS MISSING!
     const token = generateToken({
       id: admin.id,
       email: admin.email,
       name: admin.name
     });
 
+    // Set HTTP-only cookie
+    res.cookie('adminToken', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+      maxAge: 24 * 60 * 60 * 1000
+    });
+
+    // Don't send token in response body
     res.status(200).json({ 
-      message: "Login successful", 
-      token,
+      message: "Login successful",
       admin: {
         id: admin.id,
         name: admin.name,

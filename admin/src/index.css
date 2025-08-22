@@ -1,3 +1,8 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Or in your global CSS */
+.sidebar-transition {
+  transition: all 0.2s ease-in-out;
+}

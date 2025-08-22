@@ -9,3 +9,15 @@ export default {
   },
   plugins: [],
 }
+
+/* In your tailwind.config.js */
+module.exports = {
+  theme: {
+    extend: {
+      transitionProperty: {
+        'all': 'all',
+      }
+    }
+  }
+}
+
