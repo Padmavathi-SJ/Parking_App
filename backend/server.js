@@ -1,13 +1,16 @@
-// server.js
 import express from "express";
-import LoginRoutes from "./Routers/user.js";
-import "./DB/db.js"; // just to trigger DB connection logs
+import { errorHandler } from "./Middleware/errorMiddleware.js";
+import AdminLoginRoutes from "./Routers/admin/login.js";
+import AdminRegisterRoutes from "./Routers/admin/register.js"; // Add this
+import "./DB/db.js"; 
 
 const app = express();
 app.use(express.json());
 
-// Routes
-app.use("/api/auth", LoginRoutes);
+// Admin Routes
+app.use("/api/admin", AdminLoginRoutes);
+app.use("/api/admin", AdminRegisterRoutes); // Add this
+app.use(errorHandler);
 
 const PORT = 5000;
 app.listen(PORT, () => {
